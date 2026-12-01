@@ -60,7 +60,7 @@ juju add-model dev
 juju model-config logging-config="<root>=INFO;unit=DEBUG"
 # Deploy the charm
 juju deploy ./consul-k8s_ubuntu@24.04-amd64.charm --trust \
-    --resource consul-image=ghcr.io/canonical/consul:1.19.2
+    --resource consul-image=ghcr.io/canonical/consul:2.1.0-bare_edge
 ```
 
 ## Canonical Contributor Agreement

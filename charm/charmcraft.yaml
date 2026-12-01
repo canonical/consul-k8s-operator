@@ -44,7 +44,7 @@ resources:
   consul-image:
     type: oci-image
     description: OCI image for consul container
-    upstream-source: ghcr.io/canonical/consul:1.19.2
+    upstream-source: ghcr.io/canonical/consul:2.1.0-bare_edge
 
 storage:
   data-dir:
