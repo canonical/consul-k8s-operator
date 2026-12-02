@@ -1,23 +1,41 @@
-name: Release Charm to Edge and Publish Libraries
+name: Release Charm to Edge
 
 on:
   workflow_dispatch:
   push:
     branches:
-      - main
+      - stable/1.19
+
+concurrency:
+  group: release-stable-1.19
+  cancel-in-progress: true
 
 jobs:
-  release:
-    name: Release Charm and Libraries
+  quality-checks:
+    name: Quality Checks
+    if: github.ref == 'refs/heads/stable/1.19'
     permissions:
       actions: read
-      contents: write
+      contents: read
       security-events: write
-    uses: canonical/observability/.github/workflows/charm-release.yaml@v1
+    uses: canonical/observability/.github/workflows/_charm-quality-checks.yaml@v1
+    with:
+      charm-path: charm
+      provider: microk8s
+      charmcraft-channel: "4.x/stable"
+      juju-channel: "3.6/stable"
+      parallelize-integration: true
+      automatically-retry-hooks: true
+
+  release:
+    name: Release Charm
+    needs: quality-checks
+    permissions:
+      contents: write
+    uses: canonical/observability/.github/workflows/_charm-release.yaml@v1
     secrets:
       CHARMHUB_TOKEN: ${{ secrets.CHARMHUB_TOKEN }}
     with:
       charm-path: charm
-      provider: microk8s
-      default-track: "1.19"
+      release-channel: "1.19/edge"
       charmcraft-channel: "4.x/stable"
