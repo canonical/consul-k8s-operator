@@ -1,6 +1,6 @@
 [project]
 name = "consul-k8s"
-version = "1.19"
+version = "2.1"
 requires-python = ">=3.12,<3.15"
 dependencies = [
     "ops~=2.17",
